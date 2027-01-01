@@ -1,0 +1,11 @@
+name: Diag
+on: {push: {branches: [prova-fonti]}}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          for U in "Mozilla/5.0" "curl/8.5.0"; do for h in query1 query2; do echo "YH $h [$U]"; curl -s -m 15 -A "$U" -w ' HTTP%{http_code}\n' "https://$h.finance.yahoo.com/v8/finance/chart/XEON.MI?range=10d&interval=1d" | cut -c1-1500; sleep 1; done; done
+          for i in LU0290358497 IE00B4L5Y983; do echo "JQ $i"; curl -s -m 15 -A "Mozilla/5.0" "https://www.justetf.com/api/etfs/$i/quote?locale=en&currency=EUR&isin=$i"; echo; echo "JC $i"; curl -s -m 15 -A "Mozilla/5.0" "https://www.justetf.com/api/etfs/$i/performance-chart?locale=en&currency=EUR&valuesType=MARKET_VALUE&reduceData=false&includeDividends=false&features=DIVIDENDS&dateFrom=2026-12-10&dateTo=2027-01-01" | cut -c1-2500; echo; done
+          echo BI; curl -s -m 15 -A "Mozilla/5.0" "https://www.borsaitaliana.it/borsa/etf/scheda/LU0290358497.html?lang=it" | sed 's/<[^>]*>//g' | grep -iE -A4 'ultimo contratto|prezzo di riferimento|prezzo ufficiale' | tr -s ' \n' ' ' | cut -c1-500
