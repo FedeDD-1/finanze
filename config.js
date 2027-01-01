@@ -6,3 +6,4 @@ export default {
   projectId: "finanze-e58e4",
   appId: "1:919519156677:web:d061461827d2065e89d3ac"
 };
+export const PREZZI = "https://raw.githubusercontent.com/FedeDD-1/finanze/prezzi/prezzi.json";
